@@ -1,0 +1,71 @@
+/* ==========================================================================
+   SMACSS - LAYOUT (_layout.css)
+   Estruturas macro da página (prefixo l- e seletores estruturais do layout)
+   ========================================================================== */
+
+.l-pomodoro-page,
+.pomodoro-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 14% 14%, var(--glow-peach) 0%, transparent 37%),
+    radial-gradient(ellipse at 88% 20%, var(--glow-sage) 0%, transparent 38%),
+    radial-gradient(ellipse at 54% 100%, var(--glow-lavender) 0%, transparent 42%),
+    linear-gradient(135deg, var(--grad-peach) 0%, var(--grad-sage) 48%, var(--grad-lavender) 100%);
+}
+
+.l-topbar,
+.topbar {
+  height: 82px;
+  width: min(100% - 96px, 1240px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e9e5dd;
+}
+
+.l-timer-layout,
+.timer-layout {
+  width: min(100% - 32px, 600px);
+  margin: auto;
+  padding: 43px 0 56px;
+  text-align: center;
+}
+
+.l-page-footer,
+.page-footer {
+  width: min(100% - 96px, 1240px);
+  height: 56px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #e9e5dd;
+  color: #a0a197;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 540px) {
+  .l-topbar,
+  .topbar,
+  .l-page-footer,
+  .page-footer {
+    width: calc(100% - 36px);
+  }
+
+  .l-topbar,
+  .topbar {
+    height: 68px;
+  }
+
+  .l-timer-layout,
+  .timer-layout {
+    padding: 38px 0 40px;
+  }
+}

@@ -1,0 +1,72 @@
+/* ==========================================================================
+   SMACSS - THEME (_theme.css)
+   Design tokens, paleta de cores e tipografia baseados em _variables.md
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Paleta Base & Superfícies */
+  --background: #f3eee9;
+  --foreground: #29332f;
+  --card: #fffefa;
+  --card-foreground: #29332f;
+  --popover: #fffefa;
+  --popover-foreground: #29332f;
+
+  /* Acentos & Destaques */
+  --primary: #d8755f;
+  --primary-foreground: #fffefa;
+  --brand-green: #526858;
+  --brand-green-hover: #44594a;
+  --coral-accent: #e47d62;
+  --secondary: #eee5df;
+  --secondary-foreground: #45524c;
+  --muted: #eee5df;
+  --muted-foreground: #78847b;
+  --accent: #e2ebe1;
+  --accent-foreground: #526858;
+  --destructive: #c95c50;
+
+  /* Bordas & Controles */
+  --border: #e5ded8;
+  --input: #e5ded8;
+  --ring: #d8755f;
+  --radius: 0.75rem;
+
+  /* Gradiente de Fundo (Pêssego, Verde-Sálvia, Lavanda e Brilhos Translúcidos) */
+  --grad-peach: #f3e8df;
+  --grad-sage: #edf1e8;
+  --grad-lavender: #ece9f4;
+  --glow-peach: #e5c5b68a;
+  --glow-sage: #c4d5c58c;
+  --glow-lavender: #cbc5dd85;
+
+  /* Tipografia */
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-hover: var(--brand-green-hover);
+  --color-coral-accent: var(--coral-accent);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-sans);
+}

@@ -1,3 +1,12 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   POMODORO APP - MAIN STYLESHEET
+   Tailwind CSS + Arquitetura SMACSS (Base, Layout, Module, State, Theme)
+   ========================================================================== */
 
 @import 'tailwindcss';
+
+@import './styles/theme/_theme.css';
+@import './styles/base/_base.css';
+@import './styles/layout/_layout.css';
+@import './styles/module/_modules.css';
+@import './styles/state/_state.css';

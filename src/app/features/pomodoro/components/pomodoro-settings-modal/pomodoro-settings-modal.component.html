@@ -1,0 +1,100 @@
+<div class="modal-backdrop" role="presentation" (mousedown)="onBackdropMouseDown($event)">
+  <section
+    class="settings-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settings-title"
+  >
+    <button
+      type="button"
+      class="modal-close"
+      (click)="pomodoro.closeSettings()"
+      aria-label="Fechar"
+    >
+      <app-icon name="x" [size]="18" />
+    </button>
+
+    <span class="modal-kicker">AJUSTES DO TIMER</span>
+    <h2 id="settings-title">Ajuste seu ritmo.</h2>
+    <p class="modal-description">
+      Defina a duração de <strong>{{ pomodoro.activeMode().label }}</strong> e o som de conclusão.
+    </p>
+
+    <form (ngSubmit)="onSubmit()">
+      <label class="duration-label" for="duration">DURAÇÃO EM MINUTOS</label>
+      <div class="duration-control">
+        <button
+          type="button"
+          aria-label="Diminuir duração"
+          (click)="pomodoro.decrementDraft()"
+        >
+          −
+        </button>
+        <input
+          id="duration"
+          name="duration"
+          type="number"
+          min="1"
+          max="120"
+          [ngModel]="pomodoro.draft()"
+          (ngModelChange)="pomodoro.updateDraft(+$event)"
+          required
+        />
+        <span>min</span>
+        <button
+          type="button"
+          aria-label="Aumentar duração"
+          (click)="pomodoro.incrementDraft()"
+        >
+          +
+        </button>
+      </div>
+
+      <div class="alarm-sound-section">
+        <div class="alarm-sound-header">
+          <span class="duration-label alarm-sound-label">SOM DO ALARME</span>
+          @if (pomodoro.draftSound() !== 'mute') {
+            <button
+              type="button"
+              class="sound-preview-button"
+              (click)="pomodoro.previewDraftSound()"
+              aria-label="Testar som selecionado"
+            >
+              <app-icon name="volume-2" [size]="14" /> Testar som
+            </button>
+          }
+        </div>
+
+        <div class="sound-options" role="radiogroup" aria-label="Escolha o som do alarme">
+          @for (sound of pomodoro.alarmSounds; track sound.id) {
+            <button
+              type="button"
+              class="sound-option"
+              role="radio"
+              [class.is-active]="pomodoro.draftSound() === sound.id"
+              [attr.aria-checked]="pomodoro.draftSound() === sound.id"
+              (click)="pomodoro.selectDraftSound(sound.id)"
+            >
+              <span class="sound-option-icon">
+                <app-icon [name]="sound.id === 'mute' ? 'volume-x' : 'volume-2'" [size]="15" />
+              </span>
+              <span class="sound-option-text">
+                <span class="sound-option-name">{{ sound.label }}</span>
+                <span class="sound-option-desc">{{ sound.description }}</span>
+              </span>
+              @if (pomodoro.draftSound() === sound.id) {
+                <span class="sound-option-check">
+                  <app-icon name="check" [size]="14" />
+                </span>
+              }
+            </button>
+          }
+        </div>
+      </div>
+
+      <button class="save-button" type="submit">
+        Salvar ajustes <app-icon name="check" [size]="16" />
+      </button>
+    </form>
+  </section>
+</div>

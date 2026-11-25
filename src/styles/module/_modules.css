@@ -1,0 +1,600 @@
+/* ==========================================================================
+   SMACSS - MODULE (_modules.css)
+   Componentes visuais reutilizáveis e independentes
+   ========================================================================== */
+
+/* Brand & Header Modules */
+.brand {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  color: #33443a;
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -1.1px;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: var(--card);
+  background: var(--brand-green);
+}
+
+.brand-period {
+  color: var(--coral-accent);
+}
+
+.session-pill {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: #788279;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.session-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #84a287;
+  box-shadow: 0 0 0 3px #84a28720;
+}
+
+/* Hero / Heading Modules */
+.eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: #839087;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.eyebrow-line {
+  width: 20px;
+  height: 1px;
+  background: #c6cfc3;
+}
+
+.timer-title,
+.timer-layout h1 {
+  margin: 16px 0 7px;
+  color: #304037;
+  font-size: clamp(27px, 5vw, 37px);
+  font-weight: 650;
+  letter-spacing: -1.8px;
+}
+
+.intro {
+  margin: 0;
+  color: #8a9087;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Timer Card Module */
+.timer-card {
+  margin-top: 31px;
+  padding: 22px 32px 21px;
+  border: 1px solid #ede9e1;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow:
+    0 16px 50px #42483a0a,
+    0 2px 8px #42483a05;
+}
+
+/* Mode Selector Tabs */
+.mode-tabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 5px;
+  border-radius: 12px;
+  background: #f6f3ee;
+}
+
+.mode-tab {
+  min-height: 36px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #899087;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 550;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    box-shadow 0.18s;
+}
+
+.mode-tab:hover {
+  color: #4f5a51;
+}
+
+/* Timer Face & Ring */
+.timer-face {
+  display: grid;
+  place-items: center;
+  padding: 25px 0 18px;
+}
+
+.timer-ring {
+  display: grid;
+  width: 228px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  padding: 7px;
+  transition: background 0.3s;
+  box-shadow: 0 7px 25px #5268580b;
+}
+
+.timer-ring-inner {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #f1ede7;
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.timer-mode-label {
+  color: #8a978b;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.timer-digits {
+  margin: 2px 0 0;
+  color: #34443a;
+  font-variant-numeric: tabular-nums;
+  font-size: 67px;
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -4px;
+}
+
+.timer-digits span {
+  color: #d8c9bc;
+  font-size: 54px;
+}
+
+.timer-caption {
+  margin-top: 2px;
+  color: #b0afa4;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 2.2px;
+}
+
+/* Timer Controls & Actions */
+.timer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.settings-button,
+.reset-button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #ece8e0;
+  border-radius: 50%;
+  background: var(--card);
+  color: #7e887f;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.settings-button:hover,
+.reset-button:hover {
+  border-color: #d4ddd2;
+  background: #f5f7f2;
+  color: var(--brand-green);
+}
+
+.start-button {
+  display: inline-flex;
+  min-width: 142px;
+  height: 46px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--brand-green);
+  color: var(--card);
+  box-shadow: 0 5px 12px #5268582b;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  transition:
+    transform 0.18s,
+    background 0.18s;
+}
+
+.start-button:hover {
+  transform: translateY(-1px);
+  background: var(--brand-green-hover);
+}
+
+.timer-hint {
+  margin: 14px 0 0;
+  color: #a3a49b;
+  font-size: 11px;
+}
+
+/* Focus Note & Cycle Indicator */
+.focus-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  color: #768178;
+  font-size: 12px;
+}
+
+.focus-note-icon {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e5ede4;
+  color: #66816a;
+}
+
+.note-divider {
+  width: 1px;
+  height: 13px;
+  margin: 0 4px;
+  background: #dcded6;
+}
+
+.cycle-count {
+  color: var(--brand-green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.cycle-count span {
+  color: #a4a79e;
+  font-weight: 500;
+}
+
+.footer-sun {
+  color: #df947c;
+  font-size: 17px;
+}
+
+/* Modal Module */
+.modal-backdrop {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: #26352f78;
+  backdrop-filter: blur(4px);
+}
+
+.settings-modal {
+  position: relative;
+  width: min(100%, 390px);
+  padding: 34px;
+  border: 1px solid #ede9e1;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 24px 80px #18231e30;
+  text-align: left;
+  animation: modal-in 0.2s ease-out;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f5f2ec;
+  color: #7e887f;
+  cursor: pointer;
+}
+
+.modal-kicker,
+.duration-label {
+  color: #879287;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.settings-modal h2 {
+  margin: 12px 0 6px;
+  color: #304037;
+  font-size: 25px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+}
+
+.modal-description {
+  margin: 0 0 25px;
+  color: #858c83;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.modal-description strong {
+  color: var(--brand-green);
+  font-weight: 650;
+}
+
+.duration-label {
+  display: block;
+  margin-bottom: 9px;
+}
+
+.duration-control {
+  display: flex;
+  height: 54px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 9px;
+  border: 1px solid #e8e4dc;
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.duration-control button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: #f3f1eb;
+  color: var(--brand-green);
+  cursor: pointer;
+  font-size: 19px;
+}
+
+.duration-control input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #34443a;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.duration-control input:focus-visible {
+  outline: none;
+}
+
+.duration-control span {
+  color: #92968d;
+  font-size: 12px;
+}
+
+.save-button {
+  display: flex;
+  width: 100%;
+  height: 46px;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--brand-green);
+  color: var(--card);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.save-button:hover {
+  background: var(--brand-green-hover);
+}
+
+/* Alarm Sound Selector inside Modal */
+.alarm-sound-section {
+  margin-top: 18px;
+}
+
+.alarm-sound-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+}
+
+.alarm-sound-label {
+  margin-bottom: 0;
+}
+
+.sound-preview-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid #e5ded8;
+  border-radius: 7px;
+  background: #f6f3ee;
+  color: var(--brand-green);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.sound-preview-button:hover {
+  border-color: #d4ddd2;
+  background: #e9efe8;
+}
+
+.sound-options {
+  display: grid;
+  gap: 7px;
+}
+
+.sound-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  border: 1px solid #e8e4dc;
+  border-radius: 11px;
+  background: var(--card);
+  color: #34443a;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.sound-option:hover {
+  border-color: #d4ddd2;
+  background: #faf8f4;
+}
+
+.sound-option.is-active {
+  border-color: var(--brand-green);
+  background: #f3f7f2;
+  box-shadow: 0 0 0 1px var(--brand-green);
+}
+
+.sound-option-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  background: #f3f1eb;
+  color: #6f7c72;
+}
+
+.sound-option.is-active .sound-option-icon {
+  background: var(--brand-green);
+  color: var(--card);
+}
+
+.sound-option-text {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.sound-option-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #304037;
+}
+
+.sound-option-desc {
+  font-size: 11px;
+  color: #858c83;
+}
+
+.sound-option-check {
+  color: var(--brand-green);
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 540px) {
+  .brand {
+    font-size: 19px;
+  }
+
+  .session-pill {
+    font-size: 10px;
+  }
+
+  .timer-card {
+    margin-top: 25px;
+    padding: 17px 14px 19px;
+    border-radius: 18px;
+  }
+
+  .mode-tabs {
+    gap: 1px;
+    padding: 4px;
+  }
+
+  .mode-tab {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .timer-face {
+    padding: 22px 0 18px;
+  }
+
+  .timer-ring {
+    width: 210px;
+  }
+
+  .timer-digits {
+    font-size: 62px;
+  }
+
+  .focus-note {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .settings-modal {
+    padding: 29px 24px;
+  }
+}

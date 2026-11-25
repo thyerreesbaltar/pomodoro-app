@@ -1,0 +1,12 @@
+<header class="l-topbar topbar">
+  <a href="#inicio" class="brand" aria-label="Foco, início">
+    <span class="brand-mark">
+      <app-icon name="alarm-clock" [size]="19" [strokeWidth]="2.2" />
+    </span>
+    <span>foco<span class="brand-period">.</span></span>
+  </a>
+  <div class="session-pill">
+    <span class="session-dot"></span>
+    {{ pomodoro.sessions() }} {{ pomodoro.sessions() === 1 ? 'ciclo concluído' : 'ciclos concluídos' }}
+  </div>
+</header>

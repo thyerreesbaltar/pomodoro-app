@@ -1,0 +1,30 @@
+<main class="l-pomodoro-page pomodoro-page">
+  <app-pomodoro-header />
+
+  <section class="l-timer-layout timer-layout" id="inicio" aria-label="Cronômetro Pomodoro">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span> SEU TEMPO, COM INTENÇÃO
+    </div>
+    <h1 class="timer-title">Um passo de cada vez.</h1>
+    <p class="intro">Encontre seu ritmo. O resto pode esperar.</p>
+
+    <app-pomodoro-timer-card />
+
+    <div class="focus-note">
+      <span class="focus-note-icon">
+        <app-icon name="check" [size]="14" />
+      </span>
+      <span>Pequenos intervalos. Grandes ideias.</span>
+      <span class="note-divider"></span>
+      <span class="cycle-count">
+        CICLO {{ pomodoro.cycleDisplay() }} <span>/ 04</span>
+      </span>
+    </div>
+  </section>
+
+  <app-pomodoro-footer />
+
+  @if (pomodoro.editing()) {
+    <app-pomodoro-settings-modal />
+  }
+</main>
