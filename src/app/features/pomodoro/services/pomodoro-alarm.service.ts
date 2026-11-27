@@ -65,7 +65,7 @@ export class PomodoroAlarmService {
   private playBell(ctx: AudioContext): void {
     const now = ctx.currentTime;
     const notes = [528, 792, 1056];
-    const strikeOffsets = [0, 1.35];
+    const strikeOffsets = [0, 1.2, 2.4];
 
     strikeOffsets.forEach((strikeOffset) => {
       notes.forEach((freq, index) => {
@@ -73,7 +73,7 @@ export class PomodoroAlarmService {
           frequency: freq,
           type: 'sine',
           startTime: now + strikeOffset + index * 0.08,
-          duration: 2.3,
+          duration: 2.25,
           peakGain: 0.22 / (index + 1),
         });
       });
@@ -90,7 +90,11 @@ export class PomodoroAlarmService {
       { freq: 783.99, offset: 1.25, duration: 0.65 },
       { freq: 987.77, offset: 1.48, duration: 0.75 },
       { freq: 1174.66, offset: 1.72, duration: 0.9 },
-      { freq: 1567.98, offset: 1.96, duration: 1.36 },
+      { freq: 1567.98, offset: 1.96, duration: 1.1 },
+      { freq: 987.77, offset: 2.25, duration: 0.7 },
+      { freq: 1174.66, offset: 2.48, duration: 0.8 },
+      { freq: 1567.98, offset: 2.72, duration: 0.95 },
+      { freq: 1975.53, offset: 2.96, duration: 1.36 },
     ];
 
     sequence.forEach((item) => {
@@ -106,7 +110,7 @@ export class PomodoroAlarmService {
 
   private playMarimba(ctx: AudioContext): void {
     const now = ctx.currentTime;
-    const cycleOffsets = [0, 0.95, 1.9];
+    const cycleOffsets = [0, 0.95, 1.9, 2.85];
     const pattern = [
       { freq: 392.0, offset: 0, duration: 0.24 },
       { freq: 440.0, offset: 0.14, duration: 0.24 },
@@ -121,7 +125,7 @@ export class PomodoroAlarmService {
           frequency: item.freq,
           type: 'sine',
           startTime: now + cycleOffset + item.offset,
-          duration: isFinalNote ? 0.95 : item.duration,
+          duration: isFinalNote ? 1.0 : item.duration,
           peakGain: 0.28,
         });
       });
@@ -130,7 +134,7 @@ export class PomodoroAlarmService {
 
   private playDigital(ctx: AudioContext): void {
     const now = ctx.currentTime;
-    const groupOffsets = [0, 0.75, 1.5, 2.25];
+    const groupOffsets = [0, 0.81, 1.62, 2.44, 3.25];
     const pulseOffsets = [0, 0.16, 0.32];
 
     groupOffsets.forEach((groupOffset) => {
