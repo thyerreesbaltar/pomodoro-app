@@ -61,7 +61,8 @@ describe('Pomodoro Application', () => {
       service.toggleRunning();
       vi.advanceTimersByTime(1000);
 
-      expect(service.secondsLeft()).toBe(0);
+      expect(service.mode()).toBe('short');
+      expect(service.secondsLeft()).toBe(300);
       expect(service.running()).toBe(false);
       expect(playSpy).toHaveBeenCalledWith('marimba');
     } finally {

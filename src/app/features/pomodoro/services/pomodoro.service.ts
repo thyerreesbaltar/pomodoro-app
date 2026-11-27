@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { computed, DestroyRef, effect, inject, Injectable, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import {
@@ -12,6 +13,8 @@ import {
 } from '../models/pomodoro.model';
 import { PomodoroAlarmService } from './pomodoro-alarm.service';
 
+const TICK_INTERVAL_MS = 200;
+
 @Injectable({
   providedIn: 'root',
 })
@@ -19,7 +22,10 @@ export class PomodoroService {
   private readonly destroyRef = inject(DestroyRef);
   private readonly alarmService = inject(PomodoroAlarmService);
   private readonly title = inject(Title);
+  private readonly document = inject(DOCUMENT);
   private intervalId: ReturnType<typeof setInterval> | null = null;
+  private endTimeMs: number | null = null;
+  private remainingMs: number | null = DEFAULT_DURATIONS.pomodoro * 60 * 1000;
 
   readonly modes: readonly PomodoroModeConfig[] = POMODORO_MODES;
   readonly alarmSounds: readonly AlarmSoundConfig[] = ALARM_SOUNDS;
@@ -79,13 +85,26 @@ export class PomodoroService {
     effect(() => {
       this.title.setTitle(this.pageTitle());
     });
-    this.destroyRef.onDestroy(() => this.clearTimer());
+
+    const onVisibilityChange = (): void => {
+      if (!this.document.hidden && this.running()) {
+        this.tick();
+      }
+    };
+    this.document.addEventListener('visibilitychange', onVisibilityChange);
+
+    this.destroyRef.onDestroy(() => {
+      this.document.removeEventListener('visibilitychange', onVisibilityChange);
+      this.clearTimer();
+    });
   }
 
   changeMode(nextMode: PomodoroMode): void {
     this.stopTimer();
     this.mode.set(nextMode);
-    this.secondsLeft.set(this.durations()[nextMode] * 60);
+    const nextSeconds = this.durations()[nextMode] * 60;
+    this.remainingMs = nextSeconds * 1000;
+    this.secondsLeft.set(nextSeconds);
   }
 
   toggleRunning(): void {
@@ -95,17 +114,27 @@ export class PomodoroService {
     }
 
     if (this.secondsLeft() <= 0) {
-      this.secondsLeft.set(this.durations()[this.mode()] * 60);
+      const nextSeconds = this.durations()[this.mode()] * 60;
+      this.secondsLeft.set(nextSeconds);
+      this.remainingMs = nextSeconds * 1000;
+    } else if (
+      this.remainingMs === null ||
+      Math.ceil(this.remainingMs / 1000) !== this.secondsLeft()
+    ) {
+      this.remainingMs = this.secondsLeft() * 1000;
     }
 
+    this.endTimeMs = Date.now() + this.remainingMs;
     this.running.set(true);
     this.clearTimer();
-    this.intervalId = setInterval(() => this.tick(), 1000);
+    this.intervalId = setInterval(() => this.tick(), TICK_INTERVAL_MS);
   }
 
   resetTimer(): void {
     this.stopTimer();
-    this.secondsLeft.set(this.durations()[this.mode()] * 60);
+    const nextSeconds = this.durations()[this.mode()] * 60;
+    this.remainingMs = nextSeconds * 1000;
+    this.secondsLeft.set(nextSeconds);
   }
 
   openSettings(): void {
@@ -154,18 +183,27 @@ export class PomodoroService {
     }));
     this.draft.set(safeDuration);
     this.alarmSound.set(this.draftSound());
-    this.secondsLeft.set(safeDuration * 60);
+    const nextSeconds = safeDuration * 60;
+    this.remainingMs = nextSeconds * 1000;
+    this.secondsLeft.set(nextSeconds);
     this.editing.set(false);
   }
 
   private tick(): void {
-    const current = this.secondsLeft();
-    if (current <= 1) {
+    if (this.endTimeMs === null) return;
+
+    const remaining = Math.max(0, this.endTimeMs - Date.now());
+    this.remainingMs = remaining;
+
+    if (remaining <= 0) {
       this.completeCurrentPhase();
       return;
     }
 
-    this.secondsLeft.set(current - 1);
+    const nextSeconds = Math.ceil(remaining / 1000);
+    if (nextSeconds !== this.secondsLeft()) {
+      this.secondsLeft.set(nextSeconds);
+    }
   }
 
   private completeCurrentPhase(): void {
@@ -184,6 +222,11 @@ export class PomodoroService {
   }
 
   private stopTimer(): void {
+    if (this.endTimeMs !== null) {
+      this.remainingMs = Math.max(0, this.endTimeMs - Date.now());
+      this.secondsLeft.set(Math.ceil(this.remainingMs / 1000));
+      this.endTimeMs = null;
+    }
     this.running.set(false);
     this.clearTimer();
   }
